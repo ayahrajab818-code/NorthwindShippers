@@ -6,11 +6,17 @@ public class Shipper {
     private String name;
     private String phone;
 
-    public Shipper(int shipperId, String name, String phone) {
-        this.shipperId = shipperId;
+    public Shipper(String name, String phone) {
         this.name = name;
         this.phone = phone;
     }
+    // Constructor for reading from database (with ID)
+    public Shipper(int id, String name, String phone) {
+        this.shipperId = id;
+        this.name = name;
+        this.phone = phone;
+    }
+
 
     public int getShipperId() {
         return shipperId;

@@ -4,6 +4,8 @@ import com.pluralsight.Model.Shipper;
 
 import javax.sql.DataSource;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ShipperDAO {
 
@@ -52,6 +54,75 @@ public class ShipperDAO {
 
     }
 
+    public List<Shipper> getAllShippers() throws SQLException {
+        // This method returns a list of all shippers in the database.
+
+        List<Shipper> list = new ArrayList<>();
+        // Create a list to store shipper objects
+
+        String sql = "SELECT ShipperID, CompanyName, Phone FROM shippers";
+        // SQL query to get all shippers
+
+        try (Connection conn = ds.getConnection();
+             // Open connection
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             // Prepare the SELECT statement
+             ResultSet rs = stmt.executeQuery()) {
+            // Execute the query and store the results
+
+            while (rs.next()) {
+                // Loop through each row in the result set
+
+                list.add(new Shipper(
+                        rs.getInt("ShipperID"),
+                        // Get the ShipperID from this row
+                        rs.getString("CompanyName"),
+                        // Get the name from this row
+                        rs.getString("Phone")
+                        // Get the phone number from this row
+                ));
+            }
+        }
+        return list;
+        // Return the list of all shippers
+    }
+
+    public void updatePhone(int id, String phone) throws SQLException {
+        // This method updates the phone number for a specific shipper.
+
+        String sql = "UPDATE shippers SET Phone = ? WHERE ShipperID = ?";
+        // SQL update statement
+
+        try (Connection conn = ds.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, phone);
+            // Replace first ? with the new phone number
+
+            stmt.setInt(2, id);
+            // Replace second ? with the shipper's ID
+
+            stmt.executeUpdate();
+            // Run the UPDATE command
+        }
+    }
+
+    public void deleteShipper(int id) throws SQLException {
+        // This method deletes a shipper by ID.
+
+        String sql = "DELETE FROM shippers WHERE ShipperID = ?";
+        // SQL delete command
+
+        try (Connection conn = ds.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+            // Fill in the ? with the ID of the shipper we want to delete
+
+            stmt.executeUpdate();
+            // Run the DELETE command
+        }
 
 
-}
+    }
+    }
